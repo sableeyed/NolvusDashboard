@@ -86,7 +86,7 @@
                                                   x:Name="TglBtnDownScale"/>
 
                                     <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
-                                               Text="Not compatible with DLAA/FSR/Neural Rendering/Frame Generation"
+                                               Text="Not compatible with DLAA/DLSS/FSR/Neural Rendering/Frame Generation"
                                                Foreground="#FFA500"
                                                TextWrapping="Wrap"
                                                Margin="0,8,0,0"/>
@@ -413,7 +413,7 @@
                                            Foreground="#CCCCCC"
                                            TextWrapping="Wrap"/>
 
-                                <TextBlock Text="DLAA anti-aliasing is only available for NVIDIA RTX cards; fallback is TAA."
+                                <TextBlock Text="DLAA anti-aliasing, DLSS upscaling and Neural Rendering are only available for NVIDIA RTX cards; anti-aliasing falls back to TAA."
                                            Foreground="#CCCCCC"
                                            TextWrapping="Wrap"/>
 
@@ -446,7 +446,7 @@
                                     </StackPanel>
                                 </StackPanel>
 
-                                <TextBlock Text="The displayed GPU is your integrated GPU and you can't select DLAA?"
+                                <TextBlock Text="The displayed GPU is your integrated GPU and you can't select DLAA/DLSS?"
                                            Foreground="White"
                                            TextWrapping="Wrap"
                                            Margin="0,12,0,0"/>

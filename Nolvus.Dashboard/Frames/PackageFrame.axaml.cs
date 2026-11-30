@@ -8,6 +8,7 @@ using Nolvus.Dashboard.Frames.Installer;
 using Nolvus.Dashboard.Frames.Instance;
 using Nolvus.Dashboard.Frames.Manager.ENB.v6;
 using Nolvus.Dashboard.Frames.Manager.Options.v6;
+using Nolvus.Dashboard.Frames.Manager.Variant.v6;
 using Nolvus.Instance.Core;
 using Nolvus.Dashboard.Controls;
 using DynamicData;
@@ -84,6 +85,9 @@ namespace Nolvus.Dashboard.Frames
                         case InstanceInstallStatus.ChangingOption:
                             await ChangeOption(Instance);
                             break;
+                        case InstanceInstallStatus.ChangingVariant:
+                            await ChangeVariant(Instance);
+                            break;
 
                         default:
                             if (Mode == InstanceMode.View)
@@ -97,6 +101,10 @@ namespace Nolvus.Dashboard.Frames
                             else if (Mode == InstanceMode.Options)
                             {
                                 await LoadOptionsManager(Instance);
+                            }
+                            else if (Mode == InstanceMode.Variant)
+                            {
+                                await LoadVariantManager(Instance);
                             }
                             break;
 
@@ -183,6 +191,23 @@ namespace Nolvus.Dashboard.Frames
             await ServiceSingleton.Dashboard.LoadFrameAsync<InstallFrame>(new FrameParameters(new FrameParameter() { Key = "ModsToInstall", Value = Mods.Cast<IInstallableElement>().ToList() }));
         }
 
+        protected async Task ChangeVariant(INolvusInstance Instance)
+        {
+            await ServiceSingleton.Packages.Load(await ApiManager.Service.Installer.GetPackage(Instance.Id, Instance.Version), (s, p) =>
+            {
+                ServiceSingleton.Dashboard.Status(string.Format("{0} ({1}%)", s, p));
+                ServiceSingleton.Dashboard.Progress(p);
+            });
+
+            ServiceSingleton.Logger.Log(string.Format("Changing variant for {0} from {1} to {2}...", Instance.Name, Instance.StatusManager.GetFieldByKey("OldVariant").Value, Instance.StatusManager.GetFieldByKey("NewVariant").Value));
+
+            var Mods = await ServiceSingleton.VariantManager.PrepareModsToUpdate("Variant", Instance.StatusManager.GetFieldByKey("OldVariant").Value, Instance.StatusManager.GetFieldByKey("NewVariant").Value);
+
+            Instance.SettingsManager.Variant = Instance.StatusManager.GetFieldByKey("NewVariant").Value;
+
+            await ServiceSingleton.Dashboard.LoadFrameAsync<InstallFrame>(new FrameParameters(new FrameParameter() { Key = "ModsToInstall", Value = Mods.Cast<IInstallableElement>().ToList() }));
+        }
+
         protected async Task Update(INolvusInstance Instance)
         {
             var Packages = await ApiManager.Service.Installer.GetLatestPackages(Instance.Id, Instance.Version);
@@ -261,6 +286,19 @@ namespace Nolvus.Dashboard.Frames
             ServiceSingleton.Logger.Log(string.Format("Loading Options Manager for {0} - v {1}...", Instance.Name, Instance.Version));
 
             await ServiceSingleton.Dashboard.LoadFrameAsync<OptionsManagerFrame>();
+        }
+
+        protected async Task LoadVariantManager(INolvusInstance Instance)
+        {
+            await ServiceSingleton.Packages.Load(await ApiManager.Service.Installer.GetPackage(Instance.Id, Instance.Version), (s, p) =>
+            {
+                ServiceSingleton.Dashboard.Status(string.Format("{0} ({1}%)", s, p));
+                ServiceSingleton.Dashboard.Progress(p);
+            });
+
+            ServiceSingleton.Logger.Log(string.Format("Loading Variant Manager for {0} - v {1}...", Instance.Name, Instance.Version));
+
+            await ServiceSingleton.Dashboard.LoadFrameAsync<VariantManagerFrame>();
         }
 
         protected async Task Resume(INolvusInstance Instance)

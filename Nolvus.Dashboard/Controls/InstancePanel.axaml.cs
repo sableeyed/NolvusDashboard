@@ -312,6 +312,11 @@ namespace Nolvus.Dashboard.Controls
             miOptionManager.Click += BrItmOptionManager_Click;
             menu.Items.Add(miOptionManager);
 
+            // Variant Manager
+            var miVariantManager = new MenuItem { Header = "Variant Manager", Icon = MenuIcon("BrItmVariantManager") };
+            miVariantManager.Click += BrItmVariantManager_Click;
+            menu.Items.Add(miVariantManager);
+
             menu.Items.Add(new Separator());
 
             var miRemap = new MenuItem { Header = "Remap Instance", Icon = MenuIcon("BrItmRemap") };
@@ -525,6 +530,29 @@ namespace Nolvus.Dashboard.Controls
             else
             {
                 await NolvusMessageBox.Show(window, "Mod Organizer 2", "An instance of Mod Organizer 2 or Fluorine is running! Close it first.", MessageBoxType.Error);
+            }
+        }
+
+        private async void BrItmVariantManager_Click(object? sender, RoutedEventArgs e)
+        {
+            var window = TopLevel.GetTopLevel(this) as Window;
+            if (!ModOrganizer.IsRunning && !Fluorine.IsRunning)
+            {
+                switch (_instance.Name)
+                {
+                    case Strings.NolvusAscension:
+                        await NolvusMessageBox.Show(window!, "Variant Manager", string.Format("This feature is not available for {0}.", _instance.Name), MessageBoxType.Info);
+                        break;
+
+                    case Strings.NolvusAwakening:
+                        ServiceSingleton.Instances.WorkingInstance = _instance;
+                        await ServiceSingleton.Dashboard.LoadFrameAsync<PackageFrame>(new FrameParameters(new FrameParameter() { Key = "Mode", Value = InstanceMode.Variant }));
+                        break;
+                }
+            }
+            else
+            {
+                await NolvusMessageBox.Show(window!, "Mod Organizer 2", "An instance of Mod Organizer 2 or Fluorine is running! Close it first.", MessageBoxType.Error);
             }
         }
 

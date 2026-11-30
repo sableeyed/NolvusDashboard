@@ -137,6 +137,7 @@ internal static class Program
         ServiceSingleton.RegisterService<ICheckerService>(new CheckerService());
         ServiceSingleton.RegisterService<IENBService>(new ENBService());
         ServiceSingleton.RegisterService<IOptionService>(new OptionService());
+        ServiceSingleton.RegisterService<IVariantService>(new VariantService());
 
         QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
         QuestPDF.Settings.FontDiscoveryPaths.Clear();

@@ -260,7 +260,7 @@ namespace Nolvus.Dashboard.Frames.Installer.v6
             }
             else
             {
-                bool? result = await NolvusMessageBox.ShowConfirmation(owner, "Confirmation", "Remember, running the list without the right hardware requirement for the variant you choose can make the game unstable. The variant can not be changed after installation. Are you sure you want to continue?");
+                bool? result = await NolvusMessageBox.ShowConfirmation(owner, "Confirmation", "Remember, running the list without the right hardware requirement for the variant you choose can make the game unstable. Are you sure you want to continue?");
                 if (result == true)
                 {                    
                     await ServiceSingleton.Dashboard.LoadFrameAsync<v6.OptionsFrame>();

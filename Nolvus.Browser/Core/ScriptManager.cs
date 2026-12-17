@@ -10,6 +10,9 @@ namespace Nolvus.Browser.Core
     {
         public static string ScrollToButton          = "(function () { var el = document.getElementById('slowDownloadButton'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'nearest' }); } })();";
         public static string ClickNexusSlowDownload  = "(function(){ var attempts=0; var iv=setInterval(function(){ var host=document.querySelector('mod-file-download'); if(host && host.shadowRoot){ var btn=host.shadowRoot.querySelector('button'); if(btn){ clearInterval(iv); var delay=1000+Math.floor(Math.random()*2000); setTimeout(function(){ btn.click(); },delay); return; } } if(++attempts>=30) clearInterval(iv); },500); })();";
+        // Nexus shows a "Standard download / Resumable download" dialog after the slow download click for files over 500MB.
+        // It can live in the page or inside a shadow root, so search both, and only click it once visible. Polling stops on its own when no dialog appears (smaller files).
+        public static string ClickNexusStandardDownload = "(function(){ function find(root){ var btns=root.querySelectorAll('button'); for(var i=0;i<btns.length;i++){ if((btns[i].textContent||'').trim().toLowerCase()==='standard download' && btns[i].getClientRects().length>0) return btns[i]; } var all=root.querySelectorAll('*'); for(var j=0;j<all.length;j++){ if(all[j].shadowRoot){ var b=find(all[j].shadowRoot); if(b) return b; } } return null; } var attempts=0; var iv=setInterval(function(){ var btn=find(document); if(btn){ clearInterval(iv); var delay=500+Math.floor(Math.random()*1000); setTimeout(function(){ btn.click(); },delay); return; } if(++attempts>=60) clearInterval(iv); },500); })();";
         public static string IsDownloadAvailable     = "(function () { let val = 0; if (document.getElementById('slowDownloadButton') != null) { val = 1 }; return val; })();";
         public static string IsFileDeleted           = "(function() { let val = 0; if (document.getElementsByClassName('info-content') && document.getElementsByClassName('info-content')[0].innerHTML.indexOf('This file has been removed') !== -1) { val = 1 }; return val; })();";
         public static string IsModNotFound           = "(function() { let val = 0; if (document.getElementsByClassName('info-content') && document.getElementsByClassName('info-content')[0].innerHTML.indexOf('Not found') !== -1) { val = 1 }; return val; })();";
@@ -50,6 +53,11 @@ namespace Nolvus.Browser.Core
         public static string GetClickNexusSlowDownload()
         {
             return ScriptManager.ClickNexusSlowDownload;
+        }
+
+        public static string GetClickNexusStandardDownload()
+        {
+            return ScriptManager.ClickNexusStandardDownload;
         }
 
         public static string GetNexusManualDownload()

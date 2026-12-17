@@ -311,6 +311,7 @@ namespace Nolvus.Browser
                     await Dispatcher.UIThread.InvokeAsync(() =>
                     {
                         _cef.ExecuteJavaScript(ScriptManager.GetClickNexusSlowDownload());
+                        _cef.ExecuteJavaScript(ScriptManager.GetClickNexusStandardDownload());
                     });
                 }
                 result = await AwaitOrClosed(tcs.Task).ConfigureAwait(false);

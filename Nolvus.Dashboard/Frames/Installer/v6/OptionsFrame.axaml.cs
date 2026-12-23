@@ -27,6 +27,7 @@ namespace Nolvus.Dashboard.Frames.Installer.v6
             TglLeveling.IsCheckedChanged += OnLevelingChanged;
             TglGore.IsCheckedChanged += OnGoreChanged;
             TglController.IsCheckedChanged += OnControllerChanged;
+            TglWeaponTrails.IsCheckedChanged += OnWeaponTrailsChanged;
             BtnShowUI.Click += BtnShowUI_Click;
             BtnShowGore.Click += BtnShowGore_Click;
             BtnShowController.Click += BtnShowController_Click;
@@ -57,6 +58,7 @@ namespace Nolvus.Dashboard.Frames.Installer.v6
             TglLeveling.IsChecked = false;
             TglGore.IsChecked = false;
             TglController.IsChecked = false;
+            TglWeaponTrails.IsChecked = false;
 
             TglLeveling.IsEnabled = Instance.SettingsManager.Variant != Strings.GO;
             TglGore.IsEnabled = Instance.SettingsManager.Variant != Strings.GO;
@@ -104,6 +106,11 @@ namespace Nolvus.Dashboard.Frames.Installer.v6
                 GOCombatAnims.Add("Not used");
                 DrpCombat.ItemsSource = GOCombatAnims;
                 DrpCombat.SelectedIndex = 0;
+            }
+
+            if (Instance.OptionsManager.GetOptionValue("WeaponTrail") == "TRUE")
+            {
+                TglWeaponTrails.IsChecked = true;
             }
 
             var UIs = await ApiManager.Service.Installer.GetOptionChoices("UI", Instance.SettingsManager.Variant, Instance.Id);
@@ -192,6 +199,18 @@ namespace Nolvus.Dashboard.Frames.Installer.v6
             else
             {
                 ServiceSingleton.Instances.WorkingInstance.OptionsManager.GetOption("Controller").Value = "FALSE";
+            }
+        }
+
+        private void OnWeaponTrailsChanged(object? sender, RoutedEventArgs e)
+        {
+            if (TglWeaponTrails.IsChecked == true)
+            {
+                ServiceSingleton.Instances.WorkingInstance.OptionsManager.GetOption("WeaponTrail").Value = "TRUE";
+            }
+            else
+            {
+                ServiceSingleton.Instances.WorkingInstance.OptionsManager.GetOption("WeaponTrail").Value = "FALSE";
             }
         }
 

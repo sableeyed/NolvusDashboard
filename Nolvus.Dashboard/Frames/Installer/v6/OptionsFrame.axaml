@@ -206,6 +206,15 @@
                                            FontSize="12"/>
                             </StackPanel>
 
+                            <!-- Weapon Trails -->
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Weapon Trails" Foreground="White"/>
+                                <ToggleSwitch x:Name="TglWeaponTrails"/>
+                                <TextBlock Text="Enable weapon trails when you swing your weapon"
+                                           Foreground="#FFA500"
+                                           FontSize="12"/>
+                            </StackPanel>
+
                             <!-- UI Selector -->
                             <StackPanel Spacing="4">
                                 <TextBlock Text="User Interface" Foreground="White"/>
